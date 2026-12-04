@@ -242,7 +242,7 @@ Obtain the required input files from the provided dataset:
 
 Upload these files when prompted by the notebook.
 
-The test-gold file is required only for final evaluation and is not included in the repository.
+The test-gold file is not required to generate test predictions. It is needed only to reproduce the final test evaluation and is not included in the repository.
 
 ### Running the Notebook
 
