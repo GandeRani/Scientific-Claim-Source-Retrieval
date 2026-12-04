@@ -80,7 +80,7 @@ Where:
 - \(d\) represents a candidate document.
 - \(R\) represents the set of retrieval rankings.
 - \(k\) is the RRF parameter.
-- \ rank_r(d) represents the rank of document d in ranking r.
+-  rank_r(d) represents the rank of document d in ranking r.
 
 Different values of \(k\) were evaluated using the development dataset.
 
