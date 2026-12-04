@@ -4,7 +4,7 @@
 
 Scientific Claim Source Retrieval is an Information Retrieval project that aims to identify the scientific paper referred to by a given tweet.
 
-The system retrieves the most relevant papers from a fixed collection of 7,718 CORD-19 research papers. For each input tweet, it generates a ranked list of the top five candidate papers, represented by their `cord_uid` identifiers.
+The system retrieves relevant papers from a fixed collection of 7,718 CORD-19 research papers. Given an input tweet, it generates a ranked list of the top five candidate papers, represented by their `cord_uid` identifiers.
 
 The project explores traditional lexical retrieval, semantic dense retrieval, and rank fusion techniques to improve retrieval effectiveness.
 
@@ -49,7 +49,7 @@ The implementation uses:
 
 ### 2.3 BM25 Retrieval
 
-BM25 is a probabilistic ranking function used in information retrieval.
+BM25 is a probabilistic ranking function commonly used in Information Retrieval.
 
 It ranks documents based on query-term relevance, term frequency, and document-length normalization.
 
@@ -71,9 +71,9 @@ Reciprocal Rank Fusion combines rankings produced by multiple retrieval systems.
 
 The fusion score is calculated as:
 
-\[
+$$
 RRF(d)=\sum_{r \in R}\frac{1}{k+\operatorname{rank}_r(d)}
-\]
+$$
 
 Where:
 
@@ -140,7 +140,9 @@ The selected three-way RRF model was evaluated on the development and test datas
 | MRR@5 | **0.6529** | **0.5481** |
 | MRR@10 | 0.6589 | 0.5481 |
 
-The final test evaluation was performed after freezing the selected retrieval configuration. Test-gold labels were used only for final scoring.
+The final test evaluation was performed after freezing the selected retrieval configuration. Test-gold labels were used only for final scoring and were not used for model training or parameter tuning.
+
+**Note:** The final test prediction file contains five candidates per query. Therefore, test MRR@10 is equal to test MRR@5.
 
 ### 3.4 Candidate Retrieval and Error Analysis
 
@@ -178,7 +180,7 @@ All prediction validation checks passed successfully.
 
 ## 4. Discussion
 
-The experiments demonstrate the effectiveness of combining different information retrieval approaches.
+The experiments demonstrate the effectiveness of combining different Information Retrieval approaches.
 
 - **TF-IDF:** Provides a strong lexical baseline by identifying important terms in tweets and scientific documents.
 - **BM25:** Improves lexical ranking through term-frequency and document-length normalization.
@@ -267,7 +269,7 @@ results/
 └── test_predictions.tsv
 ```
 
-The official evaluation script is provided as:
+The evaluation script used for final scoring is included as:
 
 `evaluate_4b.py`
 
@@ -277,7 +279,7 @@ The project was collaboratively developed by the following five members.
 
 | Team Member | Roll Number | Contribution |
 |---|---|---|
-| Hari Chandana Pirisetti | 24AI10026 | Dataset loading, preprocessing, cleaning, and validation |
+| Hari Chandana Pirishetti | 24AI10026 | Dataset loading, preprocessing, cleaning, and validation |
 | Hansini Arangi | 24AI10018 | TF-IDF retrieval implementation, experimentation, and evaluation |
 | Oindrila | 24AI10040 | BM25 retrieval implementation, experimentation, and evaluation |
 | Gande Rani | 24AI10008 | Dense retrieval, Reciprocal Rank Fusion (RRF), parameter tuning, and model comparison |
