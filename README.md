@@ -72,7 +72,7 @@ Reciprocal Rank Fusion combines rankings produced by multiple retrieval systems.
 The fusion score is calculated as:
 
 $$
-RRF(d)=\sum_{r \in R}\frac{1}{k+\operatorname{rank}_r(d)}
+RRF(d) = \sum_{r \in R} \frac{1}{k + rank_r(d)}
 $$
 
 Where:
