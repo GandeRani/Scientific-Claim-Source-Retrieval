@@ -2,13 +2,13 @@
 
 ## 1. Introduction
 
-Scientific Claim Source Retrieval is an Information Retrieval project developed as part of the Information Retrieval course at **Indian Institute of Technology Kharagpur (IIT Kharagpur)**.
+Scientific Claim Source Retrieval is an Information Retrieval project that aims to identify the scientific paper referred to by a given tweet.
 
-The objective of this project is to identify the scientific paper referred to by a given tweet and retrieve the most relevant papers from a fixed collection of 7,718 CORD-19 research papers.
-
-For each input tweet, the system returns a ranked list of the top five candidate papers, represented by their `cord_uid` identifiers.
+The system retrieves the most relevant papers from a fixed collection of 7,718 CORD-19 research papers. For each input tweet, it generates a ranked list of the top five candidate papers, represented by their `cord_uid` identifiers.
 
 The project explores traditional lexical retrieval, semantic dense retrieval, and rank fusion techniques to improve retrieval effectiveness.
+
+The primary evaluation metric is **Mean Reciprocal Rank at 5 (MRR@5)**.
 
 ### Dataset Description
 
@@ -16,16 +16,14 @@ The project uses the following datasets:
 
 | Dataset | Number of Records | Description |
 |---|---:|---|
-| Paper Collection | 7,718 | Scientific papers with titles and abstracts |
+| Paper Collection | 7,718 | Scientific papers containing titles and abstracts |
 | Training Set | 12,853 | Tweet-paper relevance pairs |
 | Development Set | 1,400 | Used for model evaluation and parameter tuning |
-| Test Set | 1,446 | Used for final prediction and evaluation |
-
-The primary evaluation metric is Mean Reciprocal Rank at 5 (MRR@5).
+| Test Set | 1,446 | Used for final predictions and evaluation |
 
 ## 2. Method
 
-The proposed retrieval system consists of multiple retrieval approaches and a rank fusion strategy.
+The proposed retrieval system combines multiple retrieval approaches using a rank fusion strategy.
 
 ### 2.1 Data Preprocessing
 
@@ -47,8 +45,7 @@ The implementation uses:
 - Unigrams and bigrams.
 - Sublinear term frequency.
 - Maximum vocabulary size of 200,000 features.
-
-Cosine similarity is used to retrieve the most relevant scientific papers for each tweet.
+- Cosine similarity for ranking relevant scientific papers.
 
 ### 2.3 BM25 Retrieval
 
@@ -122,8 +119,8 @@ Three-way RRF with \(k=10\) achieved the highest development MRR@5 among the eva
 The RRF parameter was tuned using the development dataset.
 
 | RRF Parameter (k) | Development MRR@5 |
-|---|---:|
-| 10 | 0.6529 |
+|---:|---:|
+| 10 | **0.6529** |
 | 20 | 0.6449 |
 | 30 | 0.6396 |
 | 40 | 0.6346 |
@@ -140,7 +137,7 @@ The selected three-way RRF model was evaluated on the development and test datas
 | Metric | Development Set | Test Set |
 |---|---:|---:|
 | MRR@1 | 0.5900 | 0.4765 |
-| MRR@5 | 0.6529 | 0.5481 |
+| MRR@5 | **0.6529** | **0.5481** |
 | MRR@10 | 0.6589 | 0.5481 |
 
 The final test evaluation was performed after freezing the selected retrieval configuration. Test-gold labels were used only for final scoring.
@@ -164,6 +161,21 @@ Ranking failures occurred when the correct paper was present in the top 100 cand
 
 These results highlight two important limitations of the system: candidate generation quality and final ranking effectiveness.
 
+### 3.5 Prediction Output Validation
+
+The final test prediction file was generated and validated successfully.
+
+| Validation Check | Result |
+|---|---|
+| Total Test Predictions | 1,446 |
+| Predictions per Query | 5 |
+| Missing Predictions | 0 |
+| Unique Paper IDs per Query | 5 |
+| All Predicted IDs Present in Collection | Yes |
+| Duplicate Post IDs | 0 |
+
+All prediction validation checks passed successfully.
+
 ## 4. Discussion
 
 The experiments demonstrate the effectiveness of combining different information retrieval approaches.
@@ -174,7 +186,7 @@ The experiments demonstrate the effectiveness of combining different information
 - **Reciprocal Rank Fusion:** Combines complementary rankings from multiple retrieval methods and achieved the best development performance.
 - **Cross-Encoder Reranking:** Provides an additional relevance-based ranking approach but did not outperform the selected RRF configuration.
 
-The selected three-way RRF model achieved a development MRR@5 of 0.6529 and a final test MRR@5 of 0.5481.
+The selected three-way RRF model achieved a development MRR@5 of **0.6529** and a final test MRR@5 of **0.5481**.
 
 The difference between development and test performance indicates that generalization remains a challenge.
 
@@ -219,7 +231,7 @@ pip install -r requirements.txt
 
 ### Dataset Setup
 
-Obtain the four required input files from the course-provided dataset:
+Obtain the required input files from the provided dataset:
 
 - `subtask4b_collection_data.pkl`
 - `subtask4b_query_tweets_train.tsv`
@@ -232,7 +244,7 @@ The test-gold file is required only for final evaluation and is not included in 
 
 ### Running the Notebook
 
-1. Open `Scientific_Claim_Source_Retrieval_Final.ipynb` in Google Colab.
+1. Open `Scientific_Claim_Source_Retrieval.ipynb` in Google Colab.
 2. Upload the required dataset files.
 3. Execute the notebook cells in order.
 4. The notebook builds the retrieval indexes and evaluates the retrieval methods.
@@ -249,10 +261,15 @@ The system generates TSV files containing two columns:
 
 Generated files:
 
-- `results/dev_predictions.tsv`
-- `results/test_predictions.tsv`
+```text
+results/
+├── dev_predictions.tsv
+└── test_predictions.tsv
+```
 
-The official evaluation script is provided as `evaluate_4b.py`.
+The official evaluation script is provided as:
+
+`evaluate_4b.py`
 
 ## 6. Team
 
@@ -260,8 +277,8 @@ The project was collaboratively developed by the following five members.
 
 | Team Member | Roll Number | Contribution |
 |---|---|---|
-| Hari Chandana Pirishetti | 24AI10026 | Dataset loading, preprocessing, cleaning, and validation. |
-| Hansini Arangi | 24AI10018 | TF-IDF retrieval implementation, experimentation, and evaluation. |
-| Oindrila | 24AI10040 | BM25 retrieval implementation, experimentation, and evaluation. |
-| Gande Rani | 24AI10008 | Dense retrieval, Reciprocal Rank Fusion (RRF), parameter tuning, and model comparison. |
-| Bhukya Saidulu | 24AI10002 | Cross-encoder experiment, development error analysis, final test evaluation, and documentation. |
+| Hari Chandana Pirisetti | 24AI10026 | Dataset loading, preprocessing, cleaning, and validation |
+| Hansini Arangi | 24AI10018 | TF-IDF retrieval implementation, experimentation, and evaluation |
+| Oindrila | 24AI10040 | BM25 retrieval implementation, experimentation, and evaluation |
+| Gande Rani | 24AI10008 | Dense retrieval, Reciprocal Rank Fusion (RRF), parameter tuning, and model comparison |
+| Bhukya Saidulu | 24AI10002 | Cross-encoder experiment, development error analysis, final test evaluation, and documentation |
